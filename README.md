@@ -22,16 +22,19 @@ The codebase separates configuration, document parsing, vector indexing, LLM orc
 smart-document-reader/
 ├── app.py                   # Streamlit UI layer, session state & streaming handlers
 ├── requirements.txt         # Project dependencies
-├── .env.example             # Environment variable template
-├── .gitignore               # Excludes .venv, .env, .cache, and logs
-└── src/
+├── .gitignore               # Excludes .venv, .env, .cache, logs, and pytest cache
+├── LICENSE                  # MIT License
+├── src/
+│   ├── __init__.py
+│   ├── config.py            # Centralized AppConfig dataclass (models, chunking, limits)
+│   ├── logger.py            # Console and file-based structured logger
+│   ├── exceptions.py        # Custom exceptions for isolated fault handling
+│   ├── document_loader.py   # Validation, SHA-256 hashing, text extraction & chunking
+│   ├── vector_store.py      # FAISS index creation, disk caching & similarity search
+│   └── rag_service.py       # History-aware query rewriting & Gemini streaming chain
+└── tests/
     ├── __init__.py
-    ├── config.py            # Centralized AppConfig dataclass (models, chunking, limits)
-    ├── logger.py            # Console and file-based structured logger
-    ├── exceptions.py        # Custom exceptions for isolated fault handling
-    ├── document_loader.py   # Validation, SHA-256 hashing, text extraction & chunking
-    ├── vector_store.py      # FAISS index creation, disk caching & similarity search
-    └── rag_service.py       # History-aware query rewriting & Gemini streaming chain
+    └── test_pipeline.py     # Offline pytest unit tests
 ```
 
 ### Data Flow
@@ -94,6 +97,14 @@ RAGService ──────────► Rewrites follow-up query ──► 
    ```bash
    python -m streamlit run app.py
    ```
+
+### Running Automated Tests
+
+The test suite verifies PDF/TXT parsing, edge-case validation, deterministic SHA-256 batch hashing, and citation formatting offline without consuming API quota:
+
+```bash
+pytest -v
+```
 
 ---
 

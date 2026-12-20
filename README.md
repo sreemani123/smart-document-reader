@@ -1,5 +1,8 @@
 # Smart Document Reader
 
+**Live Demo:** https://smart-document-reader-njiukxporjddgs9varuiwy.streamlit.app/
+
+
 A modular Retrieval-Augmented Generation (RAG) application built with Python, LangChain, FAISS, Streamlit, and the Google Gemini API. Upload PDF or TXT documents, ask context-grounded questions with real-time token streaming, and inspect exact page-level source citations.
 
 ---
